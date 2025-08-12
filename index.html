@@ -1,0 +1,232 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Auditoría - Papeles de Trabajo Bolivia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cal+Sans:wght@400;600&family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Sistema de Auditoría</h1>
+                <p class="subtitle">Papeles de Trabajo - Bolivia</p>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+                <button class="nav-btn" data-section="create">Crear Papel</button>
+                <button class="nav-btn" data-section="archive">Archivo</button>
+                <button class="nav-btn" data-section="reports">Reportes</button>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="dashboard-grid">
+                    <div class="stats-card">
+                        <h3>Papeles Activos</h3>
+                        <div class="stat-number" id="active-papers">0</div>
+                    </div>
+                    <div class="stats-card">
+                        <h3>En Revisión</h3>
+                        <div class="stat-number" id="review-papers">0</div>
+                    </div>
+                    <div class="stats-card">
+                        <h3>Completados</h3>
+                        <div class="stat-number" id="completed-papers">0</div>
+                    </div>
+                    <div class="stats-card">
+                        <h3>Observaciones</h3>
+                        <div class="stat-number" id="observations">0</div>
+                    </div>
+                </div>
+
+                <div class="recent-work">
+                    <h2>Trabajos Recientes</h2>
+                    <div class="work-list" id="recent-work-list">
+                        <!-- Recent work items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Create Paper Section -->
+            <section id="create" class="content-section">
+                <div class="form-container">
+                    <h2>Crear Nuevo Papel de Trabajo</h2>
+                    <form id="create-paper-form" class="paper-form">
+                        <div class="form-group">
+                            <label for="paper-type">Tipo de Papel de Trabajo:</label>
+                            <select id="paper-type" required>
+                                <option value="">Seleccionar tipo</option>
+                                <option value="sumaria">Cédula Sumaria</option>
+                                <option value="analitica">Cédula Analítica</option>
+                                <option value="observaciones">Cédula de Observaciones</option>
+                                <option value="seguimiento">Cédula de Seguimiento</option>
+                                <option value="programa">Programa de Auditoría</option>
+                                <option value="memorando">Memorando</option>
+                                <option value="confirmacion">Carta de Confirmación</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="entity-name">Entidad Auditada:</label>
+                                <input type="text" id="entity-name" required placeholder="Nombre de la entidad">
+                            </div>
+                            <div class="form-group">
+                                <label for="audit-area">Área/Cuenta Examinada:</label>
+                                <input type="text" id="audit-area" required placeholder="Área o cuenta">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="period">Período del Examen:</label>
+                                <input type="text" id="period" required placeholder="Ej: Enero 2024 - Diciembre 2024">
+                            </div>
+                            <div class="form-group">
+                                <label for="auditor-name">Nombre del Auditor:</label>
+                                <input type="text" id="auditor-name" required placeholder="Nombre completo">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="work-index">Índice de Trabajo:</label>
+                                <input type="text" id="work-index" required placeholder="Ej: A-1, B-2">
+                            </div>
+                            <div class="form-group">
+                                <label for="supervisor">Supervisor:</label>
+                                <input type="text" id="supervisor" placeholder="Nombre del supervisor">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cross-references">Referencias Cruzadas:</label>
+                            <input type="text" id="cross-references" placeholder="Ej: Ver papel A-2, C-1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="audit-marks">Marcas de Auditoría:</label>
+                            <textarea id="audit-marks" rows="3" placeholder="Descripción de marcas utilizadas"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="procedures">Procedimientos Aplicados:</label>
+                            <textarea id="procedures" rows="4" required placeholder="Descripción detallada de los procedimientos realizados"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="results">Resultados Obtenidos:</label>
+                            <textarea id="results" rows="4" required placeholder="Detalle de los resultados encontrados"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="observations">Observaciones:</label>
+                            <textarea id="observations-text" rows="3" placeholder="Observaciones, deficiencias o errores identificados"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="conclusions">Conclusiones:</label>
+                            <textarea id="conclusions" rows="3" required placeholder="Conclusiones derivadas del trabajo realizado"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="save-draft">Guardar Borrador</button>
+                            <button type="submit" class="btn-primary">Crear Papel de Trabajo</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Archive Section -->
+            <section id="archive" class="content-section">
+                <div class="archive-container">
+                    <div class="archive-header">
+                        <h2>Archivo de Papeles de Trabajo</h2>
+                        <div class="archive-filters">
+                            <input type="text" id="search-archive" placeholder="Buscar por entidad, auditor, tipo...">
+                            <select id="filter-type">
+                                <option value="">Todos los tipos</option>
+                                <option value="sumaria">Cédulas Sumarias</option>
+                                <option value="analitica">Cédulas Analíticas</option>
+                                <option value="observaciones">Cédulas de Observaciones</option>
+                                <option value="seguimiento">Cédulas de Seguimiento</option>
+                                <option value="programa">Programas de Auditoría</option>
+                                <option value="memorando">Memorandos</option>
+                                <option value="confirmacion">Cartas de Confirmación</option>
+                            </select>
+                            <select id="filter-status">
+                                <option value="">Todos los estados</option>
+                                <option value="borrador">Borrador</option>
+                                <option value="revision">En Revisión</option>
+                                <option value="completado">Completado</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="papers-grid" id="papers-grid">
+                        <!-- Papers will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="content-section">
+                <div class="reports-container">
+                    <h2>Reportes y Estadísticas</h2>
+                    <div class="reports-actions">
+                        <button class="btn-secondary" id="export-pdf">Exportar PDF</button>
+                        <button class="btn-secondary" id="export-excel">Exportar Excel</button>
+                        <button class="btn-secondary" id="export-word">Exportar Word</button>
+                    </div>
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h3>Resumen por Tipo</h3>
+                            <canvas id="type-chart"></canvas>
+                        </div>
+                        <div class="report-card">
+                            <h3>Estado de Papeles</h3>
+                            <canvas id="status-chart"></canvas>
+                        </div>
+                        <div class="report-card">
+                            <h3>Productividad por Auditor</h3>
+                            <div id="auditor-stats"></div>
+                        </div>
+                        <div class="report-card">
+                            <h3>Observaciones por Período</h3>
+                            <canvas id="observations-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Paper Detail Modal -->
+        <div id="paper-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">Detalle del Papel de Trabajo</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <!-- Paper details will be populated here -->
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="edit-paper">Editar</button>
+                    <button class="btn-primary" id="download-paper">Descargar PDF</button>
+                    <button class="btn-danger" id="delete-paper">Eliminar</button>
+                </div>
+            </div>
+        </div>
+
+        <script type="importmap">
+        {
+          "imports": {
+          }
+        }
+        </script>
+        <script src="app.js"></script>
+    </body>
+</html>
